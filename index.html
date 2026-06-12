@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charSet="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="preload" as="image" href="https://ac.blooket.com/marketassets/blooks/lightblue.svg"/>
+    <link rel="stylesheet" href="https://ac.blooket.com/play-frontend/969efb12b48a2f73a9de2ed3e6b5dc7b97ba4fe6/_next/static/css/a69fcd8335bade6e.css" data-precedence="next"/>
+    <link rel="stylesheet" href="https://ac.blooket.com/play-frontend/969efb12b48a2f73a9de2ed3e6b5dc7b97ba4fe6/_next/static/css/b6aa525b8252177a.css" data-precedence="next"/>
+    <link rel="stylesheet" href="https://ac.blooket.com/play-frontend/969efb12b48a2f73a9de2ed3e6b5dc7b97ba4fe6/_next/static/css/94707995518f66cb.css" data-precedence="next"/>
+    <link rel="stylesheet" href="https://ac.blooket.com/play-frontend/969efb12b48a2f73a9de2ed3e6b5dc7b97ba4fe6/_next/static/css/28f083695a3c2bf6.css" data-precedence="next"/>
+    <link rel="stylesheet" href="https://ac.blooket.com/play-frontend/969efb12b48a2f73a9de2ed3e6b5dc7b97ba4fe6/_next/static/css/61490f1754404170.css" data-precedence="next"/>
+    <title>Play Blooket | Blooket</title>
+    <meta name="description" content="Join a game of Blooket to answer questions and compete in a fierce clash to determine who is the best and what Blook will come out victorious."/>
+   <link rel="icon" type="image/png" href="poo.png">
+
+    <style>
+        /* Modern scaling method for the object container */
+        #secret-container {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 99999;
+            background: white;
+        }
+        #secret-container object {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body class="__variable_118c8e __variable_a9d39a">
+
+    <div id="secret-container">
+        <object id="secret-content" type="text/html" data=""></object>
+    </div>
+
+    <div id="blooket-page">
+        <div class="layout_pageContainer__tzVN_">
+            <div class="_background_l90pt_1" style="background-color:#0bc2cf">
+                <div class="_checkers_l90pt_12"></div>
+            </div>
+            
+            <div class="_header_mbghk_1">
+                <div class="_leftContainer_mbghk_18">
+                    <a class="page_headerLogo__UTJ26" href="https://blooket.com">Blooket</a>
+                </div>
+                <div class="_centerContainer_mbghk_26">Join a Game</div>
+                <div class="_rightContainer_mbghk_19">
+                    <a class="page_headerLink__LsgSE" href="https://id.blooket.com/login">Log In</a>
+                </div>
+            </div>
+
+            <form class="Form_form__UbiiL" autoComplete="off" onsubmit="return validateBlooketCode(event)">
+                <div class="Form_formMainContent__Kx_b_">
+                    <h1 class="Form_titleText__cis5O">Blooket</h1>
+                    <div class="Form_inputRow__w_TK3">
+                        <div class="Form_idInputContainer__ftfcq">
+                            <input class="Form_idInput__MPydi" id="blooket-code-field" placeholder="Game ID" aria-label="Enter Game ID" type="tel" maxLength="12" autofocus="" name="join-code"/>
+                        </div>
+                        <button type="submit" class="FormSubmitButton_submitButton__MK2LJ" aria-label="Submit">
+                            <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="arrow-right" class="svg-inline--fa fa-arrow-right fa-w-14 fa-2x FormSubmitButton_submitIcon__R57mo" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <path fill="currentColor" d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="custom-error" style="color: white; margin-top: 15px; font-weight: bold; font-family: sans-serif; display: none; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                        That session couldn't be found.
+                    </p>
+                </div>
+                <div class="FormBottomContent_bottomContent__pQW_J"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function validateBlooketCode(event) {
+            event.preventDefault(); 
+            
+            const enteredCode = document.getElementById('blooket-code-field').value;
+            const targetContainer = document.getElementById('secret-container');
+            const secretContent = document.getElementById('secret-content');
+            const mainPage = document.getElementById('blooket-page');
+            const errorMsg = document.getElementById('custom-error');
+
+            if (enteredCode === "kiwi") {
+                secretContent.data = "https://kiwi.college";
+                mainPage.style.display = "none";
+                targetContainer.style.display = "block";
+                errorMsg.style.display = "none";
+            } else if (enteredCode === "eagle") {
+                secretContent.data = "https://eaglercraft1-8.github.io/";
+                mainPage.style.display = "none";
+                targetContainer.style.display = "block";
+                errorMsg.style.display = "none";
+            } else if (enteredCode === "roblox") {
+                // Sets the object data to the now.gg link when "cool" is entered
+                secretContent.data = "https://web.cloudmoonapp.com/game/com.roblox.client/";
+                mainPage.style.display = "none";
+                targetContainer.style.display = "block";
+                errorMsg.style.display = "none";
+            } else {
+                errorMsg.style.display = "block";
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>
